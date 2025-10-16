@@ -1,6 +1,29 @@
 # Projet-Cinehub
 
+#Membres : 
+Lebas Enzo
+Havez Killian
+Monsterleet Léo
+Ait Manssour Nohmane
 
+---
+
+#Tags par jalon
+| Jalon | Description | Lien |
+|-------|-------------|------|
+|       |             |      |
+
+---
+
+#Qui a fait quoi :
+| Membre         | Tâches réalisées | Issues liées |
+|----------------|------------------|--------------|
+| Enzo           |                  |              |
+| Léo            |                  |              |
+| Killian        |                  |              |
+| Nohmane        |                  |              |
+
+---
 
 ## Getting started
 
