@@ -1,9 +1,9 @@
 # Projet-Cinehub
 
 # Membres : 
-Lebas Enzo
-Havez Killian
-Monsterleet Léo
+Lebas Enzo,
+Havez Killian,
+Monsterleet Léo,
 Ait Manssour Nohmane
 
 ---
