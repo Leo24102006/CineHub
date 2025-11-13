@@ -1,7 +1,15 @@
 <?php
 
+
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Page d’accueil
+Route::view('/', 'accueil');
+
+// Page de présentation
+Route::view('/presentation', 'presentation');
+
+// Page de contact
+Route::view('/contact', 'contact');
+
+
