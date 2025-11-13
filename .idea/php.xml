@@ -131,4 +131,9 @@
       <path value="$PROJECT_DIR$/CineHub/vendor/graham-campbell/result-type" />
     </include_path>
   </component>
+  <component name="PhpUnit">
+    <phpunit_settings>
+      <PhpUnitSettings configuration_file_path="$PROJECT_DIR$/CineHub/phpunit.xml" custom_loader_path="$PROJECT_DIR$/CineHub/vendor/autoload.php" use_configuration_file="true" />
+    </phpunit_settings>
+  </component>
 </project>
