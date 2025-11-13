@@ -10,7 +10,11 @@
 
 <x-header />
 
-{{-- Inclusion du footer --}}
+<main>
+    @yield('content')
+</main>
+
+
 <x-footer />
 
 </body>
