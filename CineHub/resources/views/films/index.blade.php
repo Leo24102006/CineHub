@@ -8,12 +8,25 @@
 <body>
 <h2>La liste des films</h2>
 
+<form method="GET" action="{{ route('films.index') }}" style="margin-bottom:20px;">
+    <label for="search">Rechercher un film :</label>
+    <input
+        type="text"
+        name="search"
+        id="search"
+        value="{{ $search ?? '' }}"
+        placeholder="Tapez un titre..."
+    >
+    <button type="submit">Rechercher</button>
+</form>
+
 @if(!empty($films) && $films->count() > 0)
 <ul>
     @foreach($films as $film)
     <li>
-        <strong>{{ $film->titre }}</strong> 
-        (réalisateur : {{ $film->realisateur ?? 'Inconnu' }}, année : {{ $film->annee ?? '—' }})
+        <strong>{{ $film->titre }}</strong>
+        (réalisateur : {{ $film->realisateur ?? 'Inconnu' }}, année : {{ $film->annee ?? '—' }},
+        année : {{ $film->annee ?? '—' }})
     </li>
     @endforeach
 </ul>
