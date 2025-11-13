@@ -1,13 +1,11 @@
 *.log
-.idea
 .DS_Store
-.env
+CineHub/.env
 .env.backup
 .env.production
 .phpactor.json
 .phpunit.result.cache
 /.fleet
-/.idea
 /.nova
 /.phpunit.cache
 /.vscode
