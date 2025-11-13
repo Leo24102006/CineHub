@@ -22,3 +22,7 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 .idea/
+CineHub/node_modules/
+CineHub/vendor/
+CineHub/public/hot
+
