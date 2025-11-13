@@ -25,8 +25,7 @@
     @foreach($films as $film)
     <li>
         <strong>{{ $film->titre }}</strong>
-        (réalisateur : {{ $film->realisateur ?? 'Inconnu' }}, année : {{ $film->annee ?? '—' }},
-        année : {{ $film->annee ?? '—' }})
+        (année : {{ $film->date_sortie ?? '—' }},note : {{ $film->note ?? 'Inconnu' }})
     </li>
     @endforeach
 </ul>
