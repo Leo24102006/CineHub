@@ -1,9 +1,8 @@
 <?php
 
 
-
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FilmController;
+use Illuminate\Support\Facades\Route;
 
 // Page d’accueil
 Route::view('/', 'accueil');
@@ -13,6 +12,7 @@ Route::view('/presentation', 'presentation');
 
 // Page de contact
 Route::view('/contact', 'contact');
+
 
 Route::get('/films', [FilmController::class,'index'])->name('films.index');
 Route::get('/films/id/{id}', [FilmController::class, 'rechercheId'])->name('films.rechercheId');

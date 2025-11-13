@@ -1,13 +1,11 @@
 *.log
-.idea
 .DS_Store
-.env
+CineHub/.env
 .env.backup
 .env.production
 .phpactor.json
 .phpunit.result.cache
 /.fleet
-/.idea
 /.nova
 /.phpunit.cache
 /.vscode
@@ -23,3 +21,8 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+.idea/
+CineHub/node_modules/
+CineHub/vendor/
+CineHub/public/hot
+

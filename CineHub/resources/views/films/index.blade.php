@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Liste des films</title>
+</head>
+<body>
+<h2>La liste des films</h2>
+
+<form method="GET" action="{{ route('films.index') }}" style="margin-bottom:20px;">
+    <label for="search">Rechercher un film :</label>
+    <input
+        type="text"
+        name="search"
+        id="search"
+        value="{{ $search ?? '' }}"
+        placeholder="Tapez un titre..."
+    >
+    <button type="submit">Rechercher</button>
+</form>
+
+@if(!empty($films) && $films->count() > 0)
+<ul>
+    @foreach($films as $film)
+    <li>
+        <strong>{{ $film->titre }}</strong>
+        (année : {{ $film->date_sortie ?? '—' }},note : {{ $film->note ?? 'Inconnu' }})
+    </li>
+    @endforeach
+</ul>
+@else
+<h3>Aucun film disponible</h3>
+@endif
+
+</body>
+</html>
