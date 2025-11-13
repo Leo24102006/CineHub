@@ -1,7 +1,5 @@
 <?php
 
-
-
 use Illuminate\Support\Facades\Route;
 
 // Page d’accueil
@@ -12,4 +10,3 @@ Route::view('/presentation', 'presentation');
 
 // Page de contact
 Route::view('/contact', 'contact');
-
