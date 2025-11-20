@@ -63,4 +63,9 @@ class FilmController extends Controller
 
         return view('films.show', compact('film'));
     }
+
+    public function show($id){
+        $film = Film::findOrFail($id);
+        return view('films.show', compact('film'));
+    }
 }
