@@ -64,8 +64,56 @@ class FilmController extends Controller
         return view('films.show', compact('film'));
     }
 
-    public function show($id){
-        $film = Film::findOrFail($id);
+    public function create()
+    {
+        return view('films.create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'titre' => 'required|string|max:255',
+            'date_sortie' => 'required|date',
+            'synopsis' => 'required|string',
+            'duree' => 'required|integer',
+            'note' => 'required|numeric|min:0|max:5',
+            'media' => 'nullable|url'
+        ]);
+
+        Film::create($request->all());
+
+        return redirect()->route('films.index')->with('success', 'Film créé avec succès.');
+    }
+
+    public function show(Film $film)
+    {
         return view('films.show', compact('film'));
     }
+
+    public function edit(Film $film)
+    {
+        return view('films.edit', compact('film'));
+    }
+
+    public function update(Request $request, Film $film)
+    {
+        $request->validate([
+            'titre' => 'required|string|max:255',
+            'date_sortie' => 'required|date',
+            'synopsis' => 'required|string',
+            'duree' => 'required|integer',
+            'note' => 'required|numeric|min:0|max:5',
+            'media' => 'nullable|url'
+        ]);
+
+        $film->update($request->all());
+        return redirect()->route('films.index')->with('success', 'Film mis à jour avec succès.');;
+    }
+
+    public function destroy(Film $film)
+    {
+        $film->delete();
+        return redirect()->route('films.index')->with('success', 'Film supprimé avec succès.');
+    }
+
 }
