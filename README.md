@@ -18,7 +18,7 @@ Ait Manssour Nohmane
 # Qui a fait quoi :
 | Membre         | Tâches réalisées | Issues liées |
 |----------------|------------------|--------------|
-| Enzo           |                  |              |
+| Enzo           |      Gestion des composants et des layouts            |              |
 | Léo            |                  |              |
 | Killian        |                  |              |
 | Nohmane        |                  |              |
