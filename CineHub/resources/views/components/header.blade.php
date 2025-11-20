@@ -8,7 +8,6 @@
 
         <ul class="flex gap-6 ml-10">
             <li><a href="{{ url('/') }}" class="bg-red-800 text-white px-4 py-1 rounded hover:text-[#310000]">Tendances</a></li>
-            <li><a href="{{ url('/presentation') }}" class="bg-red-800 text-white px-4 py-1 rounded hover:text-[#310000]">Séries</a></li>
             <li><a href="{{ url('/contact') }}" class="bg-red-800 text-white px-4 py-1 rounded hover:text-[#310000]">Contact</a></li>
             <li><a href="{{ url('/films') }}" class="bg-red-800 text-white px-4 py-1 rounded hover:text-[#310000]">Films</a></li>
 
