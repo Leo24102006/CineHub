@@ -11,7 +11,7 @@ Ait Manssour Nohmane
 # Tags par jalon
 | Jalon | Description | Lien |
 |-------|-------------|------|
-|   1    |     Base du projet , création du model de page , base de donnée, lister les films, gestion des cookies        |      |
+|   1    |     Base du projet , création du model de page , base de donnée, lister les films, gestion des cookies        |   [tag1](https://gitlab.univ-artois.fr/enzo_lebas/projet-cinehub/-/tags/version1)   |
 
 ---
 
