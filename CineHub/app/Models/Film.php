@@ -7,5 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Film extends Model
 {
-    protected $fillable = ['titre', 'annee', 'note', 'image'];
+    use HasFactory;
+
+    protected $fillable = [
+        'titre',
+        'date_sortie',
+        'synopsis',
+        'duree',
+        'note',
+    ];
 }
