@@ -18,7 +18,7 @@ Ait Manssour Nohmane
 # Qui a fait quoi :
 | Membre         | Tâches réalisées | Issues liées |
 |----------------|------------------|--------------|
-| Enzo           |      Gestion des composants et des layouts            |     2.1.1.Créez les modèles de layout pour structurer les pages web avec Blade / 2.1.2.Identifiez les sections dans la page modèle qui seront communes (en-tête, navigation, pied de page) et les sections qui seront utilisées pour construire la réponse à une requête particulière /2.1.3.Chacun de ces éléments constitue un composant. Créez les composants Blade pour ces différentes parties à insérer dans le modèle / 2.1.4.Intégrez les composants dans le modèle /2.1.5.Créez la partie statique de votre application (page d’accueil, page de présentation, page contact) / 2.1.6.Créez les règles de routage pour ces pages.         |
+| Enzo           |  Gestion des composants et des layouts | 2.1.1.Créez les modèles de layout pour structurer les pages web avec Blade / 2.1.2.Identifiez les sections dans la page modèle qui seront communes (en-tête, navigation, pied de page) et les sections qui seront utilisées pour construire la réponse à une requête particulière /2.1.3.Chacun de ces éléments constitue un composant. Créez les composants Blade pour ces différentes parties à insérer dans le modèle / 2.1.4.Intégrez les composants dans le modèle /2.1.5.Créez la partie statique de votre application (page d’accueil, page de présentation, page contact) / 2.1.6.Créez les règles de routage pour ces pages.|
 | Léo            |                  |              |
 | Killian        |                  |              |
 | Nohmane        |                  |              |
