@@ -116,4 +116,5 @@ class FilmController extends Controller
         return redirect()->route('films.index')->with('success', 'Film supprimé avec succès.');
     }
 
+
 }
