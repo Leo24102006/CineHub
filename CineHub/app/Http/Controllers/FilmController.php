@@ -82,7 +82,7 @@ class FilmController extends Controller
 
         Film::create($request->all());
 
-        return redirect()->route('films.index');
+        return redirect()->route('films.index')->with('success', 'Film créé avec succès.');
     }
 
     public function show(Film $film)
@@ -107,13 +107,13 @@ class FilmController extends Controller
         ]);
 
         $film->update($request->all());
-        return redirect()->route('films.index');
+        return redirect()->route('films.index')->with('success', 'Film mis à jour avec succès.');;
     }
 
     public function destroy(Film $film)
     {
         $film->delete();
-        return redirect()->route('films.index');
+        return redirect()->route('films.index')->with('success', 'Film supprimé avec succès.');
     }
 
 }
