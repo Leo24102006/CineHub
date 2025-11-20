@@ -6,6 +6,7 @@
     <title>Liste des films</title>
 </head>
 <body>
+
 <h2>La liste des films</h2>
 
 <form method="GET" action="{{ route('films.index') }}" style="margin-bottom:20px;">
@@ -20,17 +21,26 @@
     <button type="submit">Rechercher</button>
 </form>
 
-@if(!empty($films) && $films->count() > 0)
-<ul>
-    @foreach($films as $film)
-    <li>
-        <strong>{{ $film->titre }}</strong>
-        (année : {{ $film->date_sortie ?? '—' }},note : {{ $film->note ?? 'Inconnu' }})
-    </li>
-    @endforeach
-</ul>
+@if($films->count() > 0)
+
+    <ul>
+        @foreach ($films as $film)
+            <div class="card">
+                <img src="{{ $film->media }}" class="card-img-top" alt="{{ $film->title }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ $film->title }}</h5>
+                    <p class="card-text">{{ $film->description }}</p>
+                    <a href="{{ route('films.show', $film->id) }}" class="btn btn-primary">Voir les détails</a>
+                </div>
+            </div>
+        @endforeach
+
+    </ul>
+
 @else
-<h3>Aucun film disponible</h3>
+
+    <h3>Aucun film disponible</h3>
+
 @endif
 
 </body>
