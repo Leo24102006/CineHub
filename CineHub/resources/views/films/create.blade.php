@@ -1,50 +1,76 @@
-<!doctype html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ajouter un film</title>
-</head>
-<body>
+@extends('layout.app')
 
-<h2>Ajouter un film</h2>
+@section('title', 'Ajouter un film')
 
-@if ($errors->any())
-    <div class="alert alert-danger">
-        <ul>
+@section('content')
+
+<div class="max-w-2xl mx-auto bg-white p-8 mt-10 rounded-xl shadow-lg">
+
+    <h2 class="text-3xl font-bold mb-6 text-center">Ajouter un film</h2>
+
+    {{-- Affichage des erreurs --}}
+    @if ($errors->any())
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
+        <ul class="list-disc ml-6">
             @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
+            <li>{{ $error }}</li>
             @endforeach
         </ul>
     </div>
-@endif
+    @endif
 
+    <form action="{{ route('films.store') }}" method="POST" class="space-y-5">
+        @csrf
 
-<form action="{{ route('films.store') }}" method="POST">
-    @csrf
+        <div>
+            <label class="font-semibold">Titre :</label>
+            <input type="text" name="titre" required
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+        </div>
 
-    <label>Titre :</label><br>
-    <input type="text" name="titre" required><br><br>
+        <div>
+            <label class="font-semibold">Description :</label>
+            <textarea name="description"
+                      class="w-full border rounded p-2 mt-1 h-24 focus:ring focus:ring-red-300"></textarea>
+        </div>
 
-    <label>Description :</label><br>
-    <textarea name="description"></textarea><br><br>
+        <div>
+            <label class="font-semibold">Genre :</label>
+            <input type="text" name="genre"
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+        </div>
 
-    <label>Genre :</label><br>
-    <input type="text" name="genre"><br><br>
+        <div>
+            <label class="font-semibold">Date de sortie :</label>
+            <input type="date" name="date_sortie"
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+        </div>
 
-    <label>Date de sortie :</label><br>
-    <input type="date" name="date_sortie"><br><br>
+        <div>
+            <label class="font-semibold">Durée (minutes) :</label>
+            <input type="number" name="duree"
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+        </div>
 
-    <label>Durée (minutes) :</label><br>
-    <input type="number" name="duree"><br><br>
+        <div>
+            <label class="font-semibold">Note :</label>
+            <input type="number" step="0.1" name="note" min="0" max="10"
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+        </div>
 
-    <label>Note :</label><br>
-    <input type="number" step="0.1" name="note" min="0" max="10"><br><br>
+        <button type="submit"
+                class="w-full bg-red-800 text-white py-2 rounded hover:bg-red-900 transition">
+            Ajouter
+        </button>
+    </form>
 
-    <button type="submit">Ajouter</button>
-</form>
+    <div class="mt-6 text-center">
+        <a href="{{ route('films.index') }}"
+           class="text-red-800 hover:underline">
+            ← Retour à la liste
+        </a>
+    </div>
 
-<a href="{{ route('films.index') }}">Retour à la liste</a>
+</div>
 
-</body>
-</html>
+@endsection
