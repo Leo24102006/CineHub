@@ -77,7 +77,7 @@ class FilmController extends Controller
             'synopsis' => 'required|string',
             'duree' => 'required|integer',
             'note' => 'required|numeric|min:0|max:5',
-            'media' => 'nullable|url'
+            'media' => 'nullable|string'
         ]);
 
         Film::create($request->all());
@@ -103,7 +103,7 @@ class FilmController extends Controller
             'synopsis' => 'required|string',
             'duree' => 'required|integer',
             'note' => 'required|numeric|min:0|max:5',
-            'media' => 'nullable|url'
+            'media' => 'nullable|string'
         ]);
 
         $film->update($request->all());
