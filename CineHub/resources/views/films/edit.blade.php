@@ -1,51 +1,77 @@
-<!doctype html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Modifier un film</title>
-</head>
-<body>
+@extends('layout.app')
 
-<h2>Modifier le film</h2>
+@section('title', 'Modifier un film')
 
-@if ($errors->any())
-    <div class="alert alert-danger">
-        <ul>
+@section('content')
+
+<div class="max-w-2xl mx-auto bg-white p-8 mt-10 rounded-xl shadow-lg">
+
+    <h2 class="text-3xl font-bold mb-6 text-center text-black">Modifier le film</h2>
+
+    {{-- Affichage des erreurs --}}
+    @if ($errors->any())
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
+        <ul class="list-disc ml-6">
             @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
+            <li>{{ $error }}</li>
             @endforeach
         </ul>
     </div>
-@endif
+    @endif
 
+    <form action="{{ route('films.update', $film->id) }}" method="POST" class="space-y-5">
+        @csrf
+        @method('PUT')
 
-<form action="{{ route('films.update', $film->id) }}" method="POST">
-    @csrf
-    @method('PUT')
+        <div>
+            <label class="font-semibold text-black">Titre :</label>
+            <input type="text" name="titre" value="{{ $film->titre }}" required
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+        </div>
 
-    <label>Titre :</label><br>
-    <input type="text" name="titre" value="{{ $film->titre }}" required><br><br>
+        <div>
+            <label class="font-semibold text-black">Description :</label>
+            <textarea name="description"
+                      class="w-full border rounded p-2 mt-1 h-24 focus:ring focus:ring-red-300">{{ $film->description }}</textarea>
+        </div>
 
-    <label>Description :</label><br>
-    <textarea name="description">{{ $film->description }}</textarea><br><br>
+        <div>
+            <label class="font-semibold text-black">Genre :</label>
+            <input type="text" name="genre" value="{{ $film->genre }}"
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+        </div>
 
-    <label>Genre :</label><br>
-    <input type="text" name="genre" value="{{ $film->genre }}"><br><br>
+        <div>
+            <label class="font-semibold text-black">Date de sortie :</label>
+            <input type="date" name="date_sortie" value="{{ $film->date_sortie }}"
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+        </div>
 
-    <label>Date de sortie :</label><br>
-    <input type="date" name="date_sortie" value="{{ $film->date_sortie }}"><br><br>
+        <div>
+            <label class="font-semibold text-black">Durée (minutes) :</label>
+            <input type="number" name="duree" value="{{ $film->duree }}"
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+        </div>
 
-    <label>Durée :</label><br>
-    <input type="number" name="duree" value="{{ $film->duree }}"><br><br>
+        <div>
+            <label class="font-semibold text-black">Note :</label>
+            <input type="number" step="0.1" name="note" min="0" max="10" value="{{ $film->note }}"
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+        </div>
 
-    <label>Note :</label><br>
-    <input type="number" step="0.1" name="note" value="{{ $film->note }}" min="0" max="10"><br><br>
+        <button type="submit"
+                class="w-full bg-red-800 text-white py-2 rounded hover:bg-red-900 transition">
+            Mettre à jour
+        </button>
+    </form>
 
-    <button type="submit">Mettre à jour</button>
-</form>
+    <div class="mt-6 text-center">
+        <a href="{{ route('films.index') }}"
+           class="text-red-800 hover:underline">
+            ← Retour à la liste
+        </a>
+    </div>
 
-<a href="{{ route('films.index') }}">Retour à la liste</a>
+</div>
 
-</body>
-</html>
+@endsection
