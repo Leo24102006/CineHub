@@ -11,9 +11,13 @@ class Film extends Model
 
     protected $fillable = [
         'titre',
-        'date_sortie',
+        'description',
         'synopsis',
+        'genre',
+        'date_sortie',
         'duree',
         'note',
+        'media',
     ];
+
 }

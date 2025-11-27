@@ -1,57 +1,83 @@
-<!doctype html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Liste des films</title>
-</head>
-<body>
+@extends('layout.app')
 
-<h2>La liste des films</h2>
+@section('title', 'Liste des films')
 
-<form method="GET" action="{{ route('films.index') }}" style="margin-bottom:20px;">
-    <label for="search">Rechercher un film :</label>
-    <input
-        type="text"
-        name="search"
-        id="search"
-        value="{{ $search ?? '' }}"
-        placeholder="Tapez un titre..."
-    >
-    <button type="submit">Rechercher</button>
-</form>
+@section('content')
+<div class="px-[5%] py-10">
 
-@if($films->count() > 0)
+    <h1 class="text-3xl font-bold mb-6 text-center">Liste des films</h1>
 
-    <ul>
-        @foreach ($films as $film)
-            <div class="card">
-                <img src="{{ $film->media }}" class="card-img-top" alt="{{ $film->title }}">
-                <div class="card-body">
-                    <h5 class="card-title">{{ $film->title }}</h5>
-                    <p class="card-text">{{ $film->description }}</p>
-                    <a href="{{ route('films.show', $film->id) }}" class="btn btn-primary">Voir les détails</a>
-                </div>
-            </div>
-        @endforeach
+    <div class="flex justify-center mb-6">
+        <a href="{{ route('films.create') }}"
+           class="bg-red-800 text-white px-6 py-2 rounded-xl hover:bg-red-900 transition shadow">
+            Ajouter un film
+        </a>
+    </div>
 
-    </ul>
+    <form method="GET" action="{{ route('films.index') }}" class="flex justify-center mb-8">
+        <input
+            type="text"
+            name="search"
+            placeholder="Rechercher un film..."
+            value="{{ $search ?? '' }}"
+            class="border border-gray-300 rounded-xl px-4 py-2 w-1/3 shadow focus:outline-none focus:ring focus:ring-red-600"
+        >
+        <button
+            type="submit"
+            class="ml-4 bg-red-800 text-white px-4 py-2 rounded-xl hover:bg-red-900 transition"
+        >
+            Rechercher
+        </button>
+    </form>
 
-@else
-
-    <h3>Aucun film disponible</h3>
-
-@endif
-@if (session('success'))
-    <div class="alert alert-success">
+    {{-- Si la clé est success alors il affiche le film --}}
+    @if (session('success'))
+    <div class="bg-green-600 text-white p-3 rounded mb-4 text-center">
         {{ session('success') }}
     </div>
-@endif
-@if (session('error'))
-    <div class="alert alert-danger">
+    @endif
+    {{-- Si la clé est error alors il affiche le message d'erreur --}}
+
+    @if (session('error'))
+    <div class="bg-red-600 text-white p-3 rounded mb-4 text-center">
         {{ session('error') }}
     </div>
-@endif
+    @endif
 
-</body>
-</html>
+    @if($films->count() > 0)
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+        @foreach($films as $film)
+        <div class="bg-white rounded-xl shadow hover:shadow-lg transition overflow-hidden">
+
+            <img
+                src="{{ $film->media }}"
+                alt="{{ $film->titre }}"
+                class="w-full h-64 object-cover"
+            >
+
+            <div class="p-5">
+                <h3 class="text-xl font-bold mb-2">{{ $film->titre }}</h3>
+                <p class="text-gray-600 h-13 overflow-hidden">
+                    {{ $film->synopsis }}
+                </p>
+
+                <a href="{{ route('films.show', $film->id) }}"
+                   class="inline-block mt-4 bg-red-800 text-white px-4 py-2 rounded-xl hover:bg-red-900 transition">
+                    Voir les détails
+                </a>
+            </div>
+        </div>
+        @endforeach
+
+    </div>
+
+    @else
+
+    <h3 class="text-center text-xl mt-10">Aucun film trouvé.</h3>
+
+    @endif
+
+</div>
+@endsection

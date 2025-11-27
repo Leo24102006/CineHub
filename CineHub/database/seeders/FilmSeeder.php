@@ -16,9 +16,12 @@ class FilmSeeder extends Seeder
         Film::factory()->create([
             'titre' => 'Inception',
             'date_sortie' => '2010-07-16',
+            'description' => 'aaaaaaa',
             'synopsis' => 'A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.',
+            'genre' => 'action',
             'duree' => 148,
             'note' => 4.8,
+            'media' => "https://picsum.photos/600/900?random=inception",
         ]);
 
         Film::factory()->count(10)->create();
