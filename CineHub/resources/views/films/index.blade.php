@@ -48,28 +48,35 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
         @foreach($films as $film)
-        <div class="bg-white rounded-xl shadow hover:shadow-lg transition overflow-hidden">
+        <div class="relative group bg-white rounded-xl shadow hover:shadow-lg transition overflow-hidden">
 
-            <img
-                src="{{ $film->media }}"
-                alt="{{ $film->titre }}"
-                class="w-full h-64 object-cover"
-            >
+            <a href="{{ route('films.show', $film->id) }}" class="block">
 
-            <div class="p-5">
-                <h3 class="text-xl font-bold mb-2 text-black">{{ $film->titre }}</h3>
-                <p class="text-gray-600 h-13 overflow-hidden">
-                    {{ $film->synopsis }}
-                </p>
+                <img
+                    src="{{ $film->media }}"
+                    alt="{{ $film->titre }}"
+                    class="w-full h-64 object-cover transition duration-300 group-hover:blur-sm"
+                >
 
-                <div class="flex justify-between mt-4">
+                <div class="p-5">
+                    <h3 class="text-xl font-bold mb-2 text-black">{{ $film->titre }}</h3>
+                    <p class="text-gray-600 h-13 overflow-hidden">
+                        {{ $film->synopsis }}
+                    </p>
+                </div>
+
+            </a>
+
+            <div class="px-5 pb-5 -mt-2">
+                <div class="flex justify-between mt-2">
+
                     <a href="{{ route('films.show', $film->id) }}"
                        class="inline-block bg-red-800 text-white px-4 py-2 rounded-xl hover:bg-red-900 transition">
                         Voir les détails
                     </a>
 
-                    {{-- Bouton supprimer --}}
-                    <form action="{{ route('films.destroy', $film->id) }}" method="POST" onsubmit="return confirm('Voulez-vous vraiment supprimer ce film ?');">
+                    <form action="{{ route('films.destroy', $film->id) }}" method="POST"
+                          onsubmit="return confirm('Voulez-vous vraiment supprimer ce film ?');">
                         @csrf
                         @method('DELETE')
                         <button type="submit"
@@ -77,9 +84,13 @@
                             Supprimer
                         </button>
                     </form>
+
                 </div>
             </div>
+
         </div>
+
+
         @endforeach
 
     </div>
