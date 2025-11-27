@@ -14,20 +14,42 @@
          class="w-full h-80 object-cover rounded-xl mb-6 shadow">
     @endif
 
-    <div class="space-y-4 text-lg">
-        <p><strong class="text-red-800">Titre :</strong> {{ $film->titre }}</p>
+    <div class="space-y-4 text-lg text-black">
 
-        <p><strong class="text-red-800">Description :</strong><br>
+        <p>
+            <strong class="text-red-800">Titre :</strong>
+            <span class="text-black">{{ $film->titre }}</span>
+        </p>
+
+        <p>
+            <strong class="text-red-800">Description :</strong><br>
             <span class="text-gray-700">{{ $film->description }}</span>
         </p>
 
-        <p><strong class="text-red-800">Genre :</strong> {{ $film->genre }}</p>
+        <p>
+            <strong class="text-red-800">Synopsis :</strong><br>
+            <span class="text-gray-700">{{ $film->synopsis }}</span>
+        </p>
 
-        <p><strong class="text-red-800">Date de sortie :</strong> {{ $film->date_sortie }}</p>
+        <p>
+            <strong class="text-red-800">Genre :</strong>
+            <span class="text-black">{{ $film->genre }}</span>
+        </p>
 
-        <p><strong class="text-red-800">Durée :</strong> {{ $film->duree }} minutes</p>
+        <p>
+            <strong class="text-red-800">Date de sortie :</strong>
+            <span class="text-black">{{ $film->date_sortie }}</span>
+        </p>
 
-        <p><strong class="text-red-800">Note :</strong> {{ $film->note }}/10</p>
+        <p>
+            <strong class="text-red-800">Durée :</strong>
+            <span class="text-black">{{ $film->duree }} minutes</span>
+        </p>
+
+        <p>
+            <strong class="text-red-800">Note :</strong>
+            <span class="text-black">{{ $film->note }}/10</span>
+        </p>
     </div>
 
     <div class="flex justify-between items-center mt-10">
