@@ -13,7 +13,21 @@
     </ul>
 
     <div class="flex gap-4">
-        <button class="border border-white rounded px-3 py-1 hover:text-red-800">Se connecter</button>
-        <button class="border border-white rounded px-3 py-1 hover:text-red-800">S’inscrire</button>
+        @guest
+        <a href="{{ route('login') }}" class="border border-white rounded px-3 py-1 hover:text-red-800">
+            Se connecter</a>
+        <a href="{{ route('register') }}" class="border border-white rounded px-3 py-1 hover:text-red-800">
+            S’inscrire</a>
+        @endguest
+
+        @auth
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="border border-white rounded px-3 py-1 hover:text-red-800">
+                Déconnexion
+            </button>
+        </form>
+        @endauth
     </div>
+
 </nav>
