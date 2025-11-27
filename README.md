@@ -16,6 +16,8 @@ Ait Manssour Nohmane
 ---
 
 # Qui a fait quoi :
+#Jalon 1 :
+
 | Membre         | Tâches réalisées | Issues liées |
 |----------------|------------------|--------------|
 | Enzo           |  Gestion des composants et des layouts | 2.1.1.Créez les modèles de layout pour structurer les pages web avec Blade / 2.1.2.Identifiez les sections dans la page modèle qui seront communes (en-tête, navigation, pied de page) et les sections qui seront utilisées pour construire la réponse à une requête particulière /2.1.3.Chacun de ces éléments constitue un composant. Créez les composants Blade pour ces différentes parties à insérer dans le modèle / 2.1.4.Intégrez les composants dans le modèle /2.1.5.Créez la partie statique de votre application (page d’accueil, page de présentation, page contact) / 2.1.6.Créez les règles de routage pour ces pages.|
@@ -23,6 +25,15 @@ Ait Manssour Nohmane
 | Killian        |  Création des vues et récupération des films                |  4.1.4.Créez un composant Blade pour afficher un film.  4.1.5.Créez une page qui liste les films en utilisant les composants Blade.  4.2.1.Modifiez la méthode index du contrôleur FilmController pour qu’elle puisse récupérer la liste des films filtrée en fonction d’un critère de recherche. 4.2.2.Modifiez la vue pour afficher un formulaire de recherche.  4.3.1.Modifiez la méthode index du contrôleur FilmController pour qu’elle puisse récupérer la liste des films filtrée en fonction d’un critère de recherche ou de la valeur d’un cookie.            |
 | Nohmane        |Création du contrôleur et mise en place de l'affichage des films | 4.1.1Créez un contrôleur FilmController pour gérer les films. / 4.1.2Créez une règle de routage pour accéder à la liste des films. / 4.1.3 Créez une vue pour afficher la liste des films en utilisant les composants Blade. |
 
+
+#Jalon 2 :
+
+| Membre         | Tâches réalisées | Issues liées |
+|----------------|------------------|--------------|
+| Enzo           |  Gestion du controller, correction des bugs, Gestion des messages d'erreur et de succès | Mettre en place le contrôleur pour gérer les requêtes / Développer les vues pour afficher les détails d’un film et les formulaires de saisie ou la modification d’un film / Gestion des erreurs et validation des données / Afficher des messages de succès ou d’erreur après chaque opération / Faire le style de toutes les pages|
+| Léo            |                  |               |
+| Killian        |                 |              |
+| Nohmane        | |   |
 ---
 
 ## Getting started
