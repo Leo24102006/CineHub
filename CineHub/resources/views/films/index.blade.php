@@ -45,7 +45,7 @@
 
     @if($films->count() > 0)
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
         @foreach($films as $film)
         <div class="bg-white rounded-xl shadow hover:shadow-lg transition overflow-hidden">
