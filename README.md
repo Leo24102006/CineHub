@@ -11,17 +11,17 @@ Ait Manssour Nohmane
 # Tags par jalon
 | Jalon | Description | Lien |
 |-------|-------------|------|
-|   1    |     Base du projet , création du model de page , base de donnée, lister les films, gestion des cookies        |      |
+|   1    |     Base du projet , création du model de page , base de donnée, lister les films, gestion des cookies        |   [tag1](https://gitlab.univ-artois.fr/enzo_lebas/projet-cinehub/-/tags/version1)   |
 
 ---
 
 # Qui a fait quoi :
 | Membre         | Tâches réalisées | Issues liées |
 |----------------|------------------|--------------|
-| Enzo           |      Gestion des composants et des layouts            |              |
-| Léo            |                  |              |
-| Killian        |                  |              |
-| Nohmane        |                  |              |
+| Enzo           |  Gestion des composants et des layouts | 2.1.1.Créez les modèles de layout pour structurer les pages web avec Blade / 2.1.2.Identifiez les sections dans la page modèle qui seront communes (en-tête, navigation, pied de page) et les sections qui seront utilisées pour construire la réponse à une requête particulière /2.1.3.Chacun de ces éléments constitue un composant. Créez les composants Blade pour ces différentes parties à insérer dans le modèle / 2.1.4.Intégrez les composants dans le modèle /2.1.5.Créez la partie statique de votre application (page d’accueil, page de présentation, page contact) / 2.1.6.Créez les règles de routage pour ces pages.|
+| Léo            |  Connexion à la base de données                |     3.1.1.Mettez en place une base de données sqlite pour stocker les films. 3.1.2.Créez une entité Film avec une migration, un modèle, une fabrique et un seeder. 3.1.3.Modifiez les fichiers créés pour définir les attributs de la classe Film. 3.1.4.Utilisez la fabrique pour générer des données factices. 3.1.5.Utilisez le seeder pour insérer des données factices dans la table films. 3.2 Verifiez que la table films a été créée dans la base de données factices ont été insérées.          |
+| Killian        |  Création des vues et récupération des films                |  4.1.4.Créez un composant Blade pour afficher un film.  4.1.5.Créez une page qui liste les films en utilisant les composants Blade.  4.2.1.Modifiez la méthode index du contrôleur FilmController pour qu’elle puisse récupérer la liste des films filtrée en fonction d’un critère de recherche. 4.2.2.Modifiez la vue pour afficher un formulaire de recherche.  4.3.1.Modifiez la méthode index du contrôleur FilmController pour qu’elle puisse récupérer la liste des films filtrée en fonction d’un critère de recherche ou de la valeur d’un cookie.            |
+| Nohmane        |Création du contrôleur et mise en place de l'affichage des films | 4.1.1Créez un contrôleur FilmController pour gérer les films. / 4.1.2Créez une règle de routage pour accéder à la liste des films. / 4.1.3 Créez une vue pour afficher la liste des films en utilisant les composants Blade. |
 
 ---
 
