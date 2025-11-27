@@ -1,7 +1,7 @@
 <nav class="flex justify-between items-center px-[3vw] py-2 bg-black border-b-4 border-white">
     <div class="flex items-center">
         <a href="{{ url('/') }}">
-            <img src="{{ asset('images/Cine.png') }}" alt="Logo CineHub" class="h-24 scale-150 ml-2">
+            <img src="{{ asset('images/Cine.png') }}" alt="Logo CineHub" class="h-24">
         </a>
     </div>
 
