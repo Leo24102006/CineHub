@@ -5,7 +5,7 @@
 @section('content')
 <div class="px-[5%] py-10">
 
-    <h1 class="text-3xl font-bold mb-6 text-center">Liste des films</h1>
+    <h1 class="text-3xl font-bold mb-6 text-center text-black">Liste des films</h1>
 
     <div class="flex justify-center mb-6">
         <a href="{{ route('films.create') }}"
@@ -20,7 +20,7 @@
             name="search"
             placeholder="Rechercher un film..."
             value="{{ $search ?? '' }}"
-            class="border border-gray-300 rounded-xl px-4 py-2 w-1/3 shadow focus:outline-none focus:ring focus:ring-red-600"
+            class="border border-gray-300 rounded-xl px-4 py-2 w-1/3 shadow focus:outline-none focus:ring focus:ring-red-600 text-black"
         >
         <button
             type="submit"
@@ -30,13 +30,12 @@
         </button>
     </form>
 
-    {{-- Si la clé est success alors il affiche le film --}}
+    {{-- Affichage des messages --}}
     @if (session('success'))
     <div class="bg-green-600 text-white p-3 rounded mb-4 text-center">
         {{ session('success') }}
     </div>
     @endif
-    {{-- Si la clé est error alors il affiche le message d'erreur --}}
 
     @if (session('error'))
     <div class="bg-red-600 text-white p-3 rounded mb-4 text-center">
@@ -58,15 +57,27 @@
             >
 
             <div class="p-5">
-                <h3 class="text-xl font-bold mb-2">{{ $film->titre }}</h3>
+                <h3 class="text-xl font-bold mb-2 text-black">{{ $film->titre }}</h3>
                 <p class="text-gray-600 h-13 overflow-hidden">
                     {{ $film->synopsis }}
                 </p>
 
-                <a href="{{ route('films.show', $film->id) }}"
-                   class="inline-block mt-4 bg-red-800 text-white px-4 py-2 rounded-xl hover:bg-red-900 transition">
-                    Voir les détails
-                </a>
+                <div class="flex justify-between mt-4">
+                    <a href="{{ route('films.show', $film->id) }}"
+                       class="inline-block bg-red-800 text-white px-4 py-2 rounded-xl hover:bg-red-900 transition">
+                        Voir les détails
+                    </a>
+
+                    {{-- Bouton supprimer --}}
+                    <form action="{{ route('films.destroy', $film->id) }}" method="POST" onsubmit="return confirm('Voulez-vous vraiment supprimer ce film ?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit"
+                                class="bg-gray-300 text-red-600 px-4 py-2 rounded-xl hover:bg-gray-400 transition">
+                            Supprimer
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
         @endforeach
@@ -75,7 +86,7 @@
 
     @else
 
-    <h3 class="text-center text-xl mt-10">Aucun film trouvé.</h3>
+    <h3 class="text-center text-xl mt-10 text-black">Aucun film trouvé.</h3>
 
     @endif
 
