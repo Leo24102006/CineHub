@@ -5,7 +5,7 @@
 @section('content')
 <div class="px-[5%] py-10">
 
-    <h1 class="text-3xl font-bold mb-6 text-center text-black">Liste des films</h1>
+    <h1 class="text-3xl font-bold mb-6 text-center text-white">Liste des films</h1>
 
     <div class="flex justify-center mb-6">
         <a href="{{ route('films.create') }}"
