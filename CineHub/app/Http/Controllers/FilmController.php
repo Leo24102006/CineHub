@@ -77,7 +77,7 @@ class FilmController extends Controller
             'synopsis' => 'required|string',
             'duree' => 'required|integer',
             'note' => 'required|numeric|min:0|max:5',
-            'media' => 'nullable|url'
+            'media' => 'nullable|string'
         ]);
 
         Film::create($request->all());
@@ -97,16 +97,16 @@ class FilmController extends Controller
 
     public function update(Request $request, Film $film)
     {
-        $request->validate([
+        $validated = $request->validate([
             'titre' => 'required|string|max:255',
-            'date_sortie' => 'required|date',
+            'description' => 'nullable|string',
             'synopsis' => 'required|string',
+            'genre' => 'nullable|string|max:255',
+            'date_sortie' => 'required|date',
             'duree' => 'required|integer',
-            'note' => 'required|numeric|min:0|max:5',
-            'media' => 'nullable|url'
+            'note' => 'required|numeric|min:0|max:10',
         ]);
-
-        $film->update($request->all());
+        $film->update($validated);
         return redirect()->route('films.index')->with('success', 'Film mis à jour avec succès.');;
     }
 
@@ -115,5 +115,6 @@ class FilmController extends Controller
         $film->delete();
         return redirect()->route('films.index')->with('success', 'Film supprimé avec succès.');
     }
+
 
 }

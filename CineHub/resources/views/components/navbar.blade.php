@@ -1,0 +1,19 @@
+<nav class="flex justify-between items-center px-[3vw] py-2 bg-black border-b-4 border-white">
+    <div class="flex items-center">
+        <a href="{{ url('/') }}">
+            <img src="{{ asset('images/Cine.png') }}" alt="Logo CineHub" class="h-24 scale-150 ml-2">
+        </a>
+    </div>
+
+    <ul class="flex gap-6 ml-10">
+        <li><a href="{{ url('/') }}" class="bg-red-800 text-white px-4 py-1 rounded hover:text-[#310000]">Tendances</a></li>
+        <li><a href="{{ url('/presentation') }}" class="bg-red-800 text-white px-4 py-1 rounded hover:text-[#310000]">Presentation</a></li>
+        <li><a href="{{ url('/contact') }}" class="bg-red-800 text-white px-4 py-1 rounded hover:text-[#310000]">Contact</a></li>
+        <li><a href="{{ url('/films') }}" class="bg-red-800 text-white px-4 py-1 rounded hover:text-[#310000]">Films</a></li>
+    </ul>
+
+    <div class="flex gap-4">
+        <button class="border border-white rounded px-3 py-1 hover:text-red-800">Se connecter</button>
+        <button class="border border-white rounded px-3 py-1 hover:text-red-800">S’inscrire</button>
+    </div>
+</nav>
