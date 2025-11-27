@@ -12,7 +12,7 @@ Ait Manssour Nohmane
 | Jalon | Description | Lien |
 |-------|-------------|------|
 |   1    |     Base du projet , création du model de page , base de donnée, lister les films, gestion des cookies        |   [tag1](https://gitlab.univ-artois.fr/enzo_lebas/projet-cinehub/-/tags/version1)   |
-|   2    |     Modification de la table films, Création des routes du CRUD, Gestion d’affichage des messages, Affichage de l’affiche du film |[tag2]https://gitlab.univ-artois.fr/enzo_lebas/projet-cinehub/-/tags/Version-final-jalon2
+|   2    |     Modification de la table films, Création des routes du CRUD, Gestion d’affichage des messages, Affichage de l’affiche du film |[tag2](https://gitlab.univ-artois.fr/enzo_lebas/projet-cinehub/-/tags/Version-final-jalon2) |
 ---
 
 # Qui a fait quoi :
