@@ -25,37 +25,43 @@
         <div>
             <label class="font-semibold text-black">Titre :</label>
             <input type="text" name="titre" required
-                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black">
         </div>
 
         <div>
             <label class="font-semibold text-black">Description :</label>
             <textarea name="description"
-                      class="w-full border rounded p-2 mt-1 h-24 focus:ring focus:ring-red-300"></textarea>
+                      class="w-full border rounded p-2 mt-1 h-24 focus:ring focus:ring-red-300 text-black"></textarea>
+        </div>
+
+        <div>
+            <label class="font-semibold text-black">Synopsis :</label>
+            <textarea name="synopsis"
+                      class="w-full border rounded p-2 mt-1 h-24 focus:ring focus:ring-red-300 text-black"></textarea>
         </div>
 
         <div>
             <label class="font-semibold text-black">Genre :</label>
             <input type="text" name="genre"
-                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black">
         </div>
 
         <div>
             <label class="font-semibold text-black">Date de sortie :</label>
             <input type="date" name="date_sortie"
-                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black">
         </div>
 
         <div>
             <label class="font-semibold text-black">Durée (minutes) :</label>
             <input type="number" name="duree"
-                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black">
         </div>
 
         <div>
             <label class="font-semibold text-black">Note :</label>
             <input type="number" step="0.1" name="note" min="0" max="10"
-                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300">
+                   class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black">
         </div>
 
         <button type="submit"

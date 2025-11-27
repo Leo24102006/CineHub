@@ -48,7 +48,7 @@
 
         <p>
             <strong class="text-red-800">Note :</strong>
-            <span class="text-black">{{ $film->note }}/10</span>
+            <span class="text-black">{{ $film->note }}/5</span>
         </p>
     </div>
 
