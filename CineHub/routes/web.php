@@ -4,6 +4,7 @@
 use App\Http\Controllers\FilmController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Request;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\NewPasswordController;
 
@@ -23,13 +24,12 @@ Route::get('/films/id/{id}', [FilmController::class, 'rechercheId'])->name('film
 Route::get('/films/titre/{titre}', [FilmController::class, 'rechercheTitre'])->name('films.rechercheTitre');
 Route::resource('films', FilmController::class);
 
-Route::post('/logout', function (Request $request) {
+
+Route::post('/logout', function () {
     Auth::guard('web')->logout();
-
-    $request->session()->invalidate();
-    $request->session()->regenerateToken();
-
-    return redirect('/'); // redirige vers la page d'accueil
+    request()->session()->invalidate();
+    request()->session()->regenerateToken();
+    return redirect('/');
 })->name('logout');
 
 // Afficher le formulaire "Mot de passe oublié"

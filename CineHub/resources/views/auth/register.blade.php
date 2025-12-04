@@ -25,6 +25,18 @@
             @csrf
 
             <div>
+                <label class="font-semibold text-black">Nom :</label>
+                <input type="text" name="name" value="{{ old('name') }}" required
+                       class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black">
+            </div>
+
+            <div>
+                <label class="font-semibold text-black">Prénom :</label>
+                <input type="text" name="firstname" value="{{ old('firstname') }}" required
+                       class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black">
+            </div>
+
+            <div>
                 <label class="font-semibold text-black">Adresse mail :</label>
                 <input type="email" name="email" value="{{ old('email') }}" required
                        class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black">
@@ -46,8 +58,8 @@
                     class="w-full bg-red-800 text-white py-2 rounded hover:bg-red-900 transition">
                 S’inscrire
             </button>
-
         </form>
+
 
     </div>
 
