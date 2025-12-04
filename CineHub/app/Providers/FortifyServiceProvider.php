@@ -50,6 +50,9 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::requestPasswordResetLinkView(function () {
             return app(PasswordResetLinkController::class)->create();
         });
+        Fortify::loginView(function () {
+            return view('auth.login');
+        });
 
         Fortify::resetPasswordView(function ($request) {
             return app(NewPasswordController::class)->create($request);
