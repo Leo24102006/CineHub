@@ -1,5 +1,6 @@
-<nav class="flex justify-between items-center px-[3vw] py-2 bg-black border-b-4 border-white">
-    <div class="flex items-center">
+<nav class="flex justify-between items-center px-[3vw] py-2 bg-black border-b-4 border-white overflow-x-auto whitespace-nowrap">
+
+<div class="flex items-center flex-shrink-0">
         <a href="{{ url('/') }}">
             <img src="{{ asset('images/Cine.png') }}" alt="Logo CineHub" class="h-24">
         </a>
@@ -21,6 +22,8 @@
     </ul>
 
     <div class="flex gap-4">
+        <a href="{{ url('/login') }}" class="border border-white rounded px-3 py-1 hover:text-red-800">Se connecter</a>
+        <a href="{{ url('/register') }}" class="border border-white rounded px-3 py-1 hover:text-red-800">S’inscrire</a>
         @guest
         <a href="{{ route('login') }}" class="border border-white rounded px-3 py-1 hover:text-red-800">
             Se connecter</a>
@@ -37,4 +40,5 @@
         </form>
         @endauth
     </div>
+
 </nav>
