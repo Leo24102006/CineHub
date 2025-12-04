@@ -3,7 +3,12 @@
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\CreateNewUser;
 use App\Http\Controllers\FilmController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Request;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Auth\NewPasswordController;
+
 
 // Page d’accueil
 Route::view('/', 'accueil');
@@ -24,6 +29,14 @@ Route::get('/user/signin/', [CreateNewUser::class, 'create'])->name('auth.regist
 
 
 
+
+
+Route::post('/logout', function () {
+    Auth::guard('web')->logout();
+    request()->session()->invalidate();
+    request()->session()->regenerateToken();
+    return redirect('/');
+})->name('logout');
 
 // Afficher le formulaire "Mot de passe oublié"
 Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])
