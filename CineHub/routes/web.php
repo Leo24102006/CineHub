@@ -4,6 +4,9 @@
 use App\Http\Controllers\FilmController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Auth\NewPasswordController;
+
 
 // Page d’accueil
 Route::view('/', 'accueil');

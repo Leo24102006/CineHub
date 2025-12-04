@@ -1,70 +1,54 @@
-<!-- resources/views/components/register.blade.php -->
-<div class="mx-auto max-w-xl">
-    <div class="mt-7 bg-white border border-gray-200 rounded-xl shadow-2xs dark:bg-neutral-900 dark:border-neutral-700">
-        <div class="p-4 sm:p-7">
-            <div class="text-center">
-                <h1 class="block text-2xl font-bold text-gray-800 dark:text-white">Inscription</h1>
-                <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                    Déjà inscrit ?
-                    <a class="text-blue-600 decoration-2 hover:underline focus:outline-hidden focus:underline font-medium dark:text-blue-500"
-                       href="{{ route('login') }}">
-                        Connectez-vous ici
-                    </a>
-                </p>
+<x-layout.guest>
+
+    <div class="max-w-2xl mx-auto bg-white p-8 mt-10 rounded-xl shadow-lg">
+
+        <h2 class="text-3xl font-bold mb-6 text-center text-black">Inscription</h2>
+
+        <p class="text-center text-gray-600 mb-6">
+            Déjà inscrit ?
+            <a href="{{ route('login') }}" class="text-red-800 font-semibold hover:underline">
+                Connectez-vous ici
+            </a>
+        </p>
+
+        @if ($errors->any())
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
+                <ul class="list-disc ml-6">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form method="POST" action="{{ route('register') }}" class="space-y-5">
+            @csrf
+
+            <div>
+                <label class="font-semibold text-black">Adresse mail :</label>
+                <input type="email" name="email" value="{{ old('email') }}" required
+                       class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black">
             </div>
 
-            <!-- Formulaire d'inscription -->
-            <form method="POST" action="{{ route('register') }}">
-                @csrf
-                <div class="grid gap-y-4">
+            <div>
+                <label class="font-semibold text-black">Mot de passe :</label>
+                <input type="password" name="password" required
+                       class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black">
+            </div>
 
-                    <!-- Email -->
-                    <div>
-                        <x-label class="mb-3 dark:text-white" for="email" :value="__('Adresse mail')" />
-                        <x-input id="email"
-                                 class="block w-full"
-                                 type="email"
-                                 name="email"
-                                 :value="old('email')"
-                                 required
-                                 autofocus />
-                        @error('email')
-                        <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
-                        @enderror
-                    </div>
+            <div>
+                <label class="font-semibold text-black">Confirmez le mot de passe :</label>
+                <input type="password" name="password_confirmation" required
+                       class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black">
+            </div>
 
-                    <!-- Mot de passe -->
-                    <div>
-                        <x-label class="mb-3 dark:text-white" for="password" :value="__('Mot de passe')" />
-                        <x-input id="password"
-                                 class="block w-full"
-                                 type="password"
-                                 name="password"
-                                 required
-                                 autocomplete="new-password" />
-                        @error('password')
-                        <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
-                        @enderror
-                    </div>
+            <button type="submit"
+                    class="w-full bg-red-800 text-white py-2 rounded hover:bg-red-900 transition">
+                S’inscrire
+            </button>
 
-                    <!-- Confirmation du mot de passe -->
-                    <div>
-                        <x-label class="mb-3 dark:text-white" for="password_confirmation" :value="__('Confirmez le mot de passe')" />
-                        <x-input id="password_confirmation"
-                                 class="block w-full"
-                                 type="password"
-                                 name="password_confirmation"
-                                 required />
-                    </div>
+        </form>
 
-                    <!-- Bouton d'inscription -->
-                    <button type="submit"
-                            class="w-full py-3 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-hidden focus:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none">
-                        {{ __('S\'inscrire') }}
-                    </button>
-                </div>
-            </form>
-            <!-- Fin Formulaire -->
-        </div>
     </div>
-</div>
+
+</x-layout.guest>
