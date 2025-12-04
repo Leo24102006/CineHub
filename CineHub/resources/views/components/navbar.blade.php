@@ -22,8 +22,6 @@
     </ul>
 
     <div class="flex gap-4">
-        <a href="{{ url('/login') }}" class="border border-white rounded px-3 py-1 hover:text-red-800">Se connecter</a>
-        <a href="{{ url('/register') }}" class="border border-white rounded px-3 py-1 hover:text-red-800">S’inscrire</a>
         @guest
         <a href="{{ route('login') }}" class="border border-white rounded px-3 py-1 hover:text-red-800">
             Se connecter</a>
