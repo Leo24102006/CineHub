@@ -1,4 +1,4 @@
-@extends('layout.accueil')
+@extends('accueil')
 
 @section('title', 'Réinitialiser le mot de passe')
 
