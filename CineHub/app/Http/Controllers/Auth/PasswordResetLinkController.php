@@ -40,12 +40,13 @@ class PasswordResetLinkController extends Controller {
         $this->afterSendingResetLink($request, $status);
 
         return $status === Password::RESET_LINK_SENT
-            ? redirect(route('accueil'))
+            ? redirect('/')
                 ->with('alert.type', 'success')
                 ->with('alert.message', "Un message vient de vous être transmis")
             : back()->withInput($request->only('email'))
                 ->with('alert.type', 'error')
                 ->with('alert.message', "Nous n'avons pas pu vous envoyer le mail de réinitialisation : " . __($status));
+
     }
 
     /**

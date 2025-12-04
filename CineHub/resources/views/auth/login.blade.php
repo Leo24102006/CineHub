@@ -1,4 +1,5 @@
 <x-layout.guest>
+    <x-header />
 
     <div class="max-w-2xl mx-auto bg-white p-8 mt-10 rounded-xl shadow-lg">
 
