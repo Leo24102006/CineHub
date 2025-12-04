@@ -1,8 +1,9 @@
-@extends('layout.accueil')
+@extends('accueil')
 
 @section('title', 'Réinitialiser le mot de passe')
 
 @section('content')
+    <x-header />
 <div class="max-w-md mx-auto mt-10 bg-white p-8 rounded-lg shadow-md">
     <h2 class="text-2xl font-bold mb-6 text-center">
         <i class="fas fa-lock-open"></i> Réinitialiser le mot de passe

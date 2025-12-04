@@ -1,5 +1,5 @@
+<x-header />
 <x-layout.guest>
-
     <div class="max-w-2xl mx-auto bg-white p-8 mt-10 rounded-xl shadow-lg">
 
         <h2 class="text-3xl font-bold mb-6 text-center text-black">Connexion</h2>
