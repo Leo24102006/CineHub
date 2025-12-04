@@ -28,3 +28,23 @@ Route::post('/logout', function (Request $request) {
 
     return redirect('/'); // redirige vers la page d'accueil
 })->name('logout');
+
+// Afficher le formulaire "Mot de passe oublié"
+Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])
+    ->middleware(['guest'])
+    ->name('password.request');
+
+// Traiter la demande d'envoi du lien de réinitialisation
+Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
+    ->middleware(['guest'])
+    ->name('password.email');
+
+// Afficher le formulaire de réinitialisation (avec le token)
+Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])
+    ->middleware(['guest'])
+    ->name('password.reset');
+
+// Traiter la réinitialisation du mot de passe
+Route::post('/reset-password', [NewPasswordController::class, 'store'])
+    ->middleware(['guest'])
+    ->name('password.store');
