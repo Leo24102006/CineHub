@@ -1,69 +1,81 @@
 <x-layout.guest>
 
-    <div class="mx-auto max-w-xl">
-        <div
-            class="mt-7 bg-white border border-gray-200 rounded-xl shadow-2xs dark:bg-neutral-900 dark:border-neutral-700">
-            <div class="p-4 sm:p-7">
-                <div class="text-center">
-                    <h1 class="block text-2xl font-bold text-gray-800 dark:text-white">Connexion</h1>
-                    <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                        Pas encore inscrit ?
-                        <a class="text-blue-600 decoration-2 hover:underline focus:outline-hidden focus:underline font-medium dark:text-blue-500"
-                           href="{{route('register')}}">
-                            Inscrivez-vous ici
-                        </a>
-                    </p>
-                </div>
-                <!-- Form -->
-                <form method="POST" action="{{ route('login') }}">
-                    @csrf
-                    <div class="grid gap-y-4">
-                        <!-- Form Group -->
-                        <div>
-                            <x-label class="mb-3 dark:text-white" for="email" :value="__('Adresse mail')"/>
-                            <x-input id="email"
-                                     class="block w-full"
-                                     type="email" name="email" :value="old('email')" required/>
-                        </div>
-                        <!-- End Form Group -->
-                        <!-- Form Group -->
-                        <div>
-                            <div class="flex flex-wrap justify-between items-center gap-2 mb-3 ">
-                                <x-label class="dark:text-white" for="password" :value="__('Mot de passe')"/>
-                                <a class="inline-flex items-center gap-x-1 text-sm text-blue-600 decoration-2 hover:underline focus:outline-hidden focus:underline font-medium dark:text-blue-500"
-                                   href="{{route('password.request')}}">Mot de passe oublié ?</a>
-                            </div>
+    <div class="max-w-2xl mx-auto bg-white p-8 mt-10 rounded-xl shadow-lg">
 
-                            <x-input id="password"
-                                     class="block w-full"
-                                     type="password"
-                                     name="password"
-                                     required/>
+        <h2 class="text-3xl font-bold mb-6 text-center text-black">Connexion</h2>
 
-                        </div>
-                        <!-- End Form Group -->
+        <p class="text-center text-gray-600 mb-6">
+            Pas encore inscrit ?
+            <a href="{{ route('register') }}" class="text-red-800 font-semibold hover:underline">
+                Inscrivez-vous ici
+            </a>
+        </p>
 
-                        <!-- Checkbox -->
-                        <div class="flex items-center">
-                            <div class="flex">
-                                <x-input id="remember-me"
-                                         class="shrink-0 mt-0.5 border-gray-200 rounded-sm text-blue-600 focus:ring-blue-500 dark:bg-neutral-800 dark:border-neutral-700 dark:checked:bg-blue-500 dark:checked:border-blue-500 dark:focus:ring-offset-gray-800"
-                                         name="remember-me" type="checkbox"/>
-                            </div>
-                            <div class="ms-3">
-                                <x-label for="remember-me" class="dark:text-white">Rester connecté</x-label>
-                            </div>
-                        </div>
-                        <!-- End Checkbox -->
-
-                        <button type="submit"
-                                class="w-full py-3 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-hidden focus:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none">
-                            {{ __('Se connecter') }}
-                        </button>
-                    </div>
-                </form>
-                <!-- End Form -->
+        {{-- Affichage des erreurs --}}
+        @if ($errors->any())
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
+                <ul class="list-disc ml-6">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
-        </div>
+        @endif
+
+        <!-- FORMULAIRE -->
+        <form method="POST" action="{{ route('login') }}" class="space-y-5">
+            @csrf
+
+            <div>
+                <label class="font-semibold text-black">Adresse mail :</label>
+                <input
+                    type="email"
+                    name="email"
+                    value="{{ old('email') }}"
+                    required
+                    class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black"
+                >
+            </div>
+
+            <div>
+                <div class="flex justify-between items-center">
+                    <label class="font-semibold text-black">Mot de passe :</label>
+                    <a href="{{ route('password.request') }}"
+                       class="text-sm text-red-800 hover:underline">
+                        Mot de passe oublié ?
+                    </a>
+                </div>
+
+                <input
+                    type="password"
+                    name="password"
+                    required
+                    class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black"
+                >
+            </div>
+
+            <!-- Checkbox -->
+            <div class="flex items-center gap-2">
+                <input
+                    id="remember-me"
+                    name="remember"
+                    type="checkbox"
+                    class="border rounded text-red-800 focus:ring-red-300"
+                >
+                <label for="remember-me" class="text-black">
+                    Rester connecté
+                </label>
+            </div>
+
+            <button
+                type="submit"
+                class="w-full bg-red-800 text-white py-2 rounded hover:bg-red-900 transition"
+            >
+                Se connecter
+            </button>
+
+        </form>
+
     </div>
+
 </x-layout.guest>
