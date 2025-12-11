@@ -7,6 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Media extends Model
 {
-    /** @use HasFactory<\Database\Factories\MediaFactory> */
     use HasFactory;
+    protected $fillable = ['type', 'url', 'description', 'film_id'];
+
+    public function film()
+    {
+        return $this->belongsTo(Film::class);
+    }
 }

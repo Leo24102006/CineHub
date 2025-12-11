@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('type'); // image, video, pdf
             $table->string('url');
             $table->text('description')->nullable();
+            $table->foreignId('film_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }

@@ -30,7 +30,7 @@ class FilmController extends Controller
             $query->where('titre', 'like', '%' . $search . '%');
         }
 
-        $films = $query->get();
+        $films = $query->with('medias')->get();
 
         $searchs = Film::distinct()->pluck('titre');
 
