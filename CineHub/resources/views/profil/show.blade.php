@@ -8,7 +8,7 @@
 
         <p><strong>Nom :</strong> {{ $user->name }}</p>
         <p><strong>Prénom :</strong> {{ $user->firstname }}</p>
-        <p><strong>Email :</strong> {{ $user->email }}</p>
+        <p><strong>Email :</strong> {{ $user->email }}</p>²
 
         <div class="mt-6 flex flex-col gap-3">
             <a href="{{ route('profil.edit') }}" class="w-full text-center bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition duration-200">
