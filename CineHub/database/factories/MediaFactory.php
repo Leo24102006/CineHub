@@ -17,7 +17,11 @@ class MediaFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'type' => $this->faker->randomElement(['image', 'video']),
+            // On utilise une image placeholder en ligne pour tester
+            'url' => 'https://placehold.co/600x400/png',
+            'description' => $this->faker->sentence(),
+            'film_id' => Film::factory(),
         ];
     }
 }

@@ -12,6 +12,10 @@ class GenreSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        $genres = ['Action', 'Comédie', 'Drame', 'Horreur', 'Science-Fiction', 'Thriller', 'Animation'];
+
+        foreach ($genres as $g) {
+            Genre::firstOrCreate(['nom' => $g]);
+        }
     }
 }

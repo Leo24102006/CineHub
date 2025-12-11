@@ -12,6 +12,6 @@ class ActeurSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        Acteur::factory()->count(50)->create();
     }
 }
