@@ -9,9 +9,9 @@
         <i class="fas fa-lock-open"></i> Réinitialiser le mot de passe
     </h2>
 
-    <p class="text-gray-600 mb-6 text-center">
-        Entrez votre nouveau mot de passe ci-dessous.
-    </p>
+        <p class="text-gray-800 mb-6 text-center">
+            Entrez votre nouveau mot de passe ci-dessous.
+        </p>
 
     <form method="POST" action="{{ route('password.store') }}">
         @csrf
