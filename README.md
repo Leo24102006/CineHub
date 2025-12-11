@@ -32,7 +32,7 @@ Ait Manssour Nohmane
 |----------------|------------------|--------------|
 | Enzo           |  Gestion du controller, correction des bugs, Gestion des messages d'erreur et de succès | Mettre en place le contrôleur pour gérer les requêtes / Développer les vues pour afficher les détails d’un film et les formulaires de saisie ou la modification d’un film / Gestion des erreurs et validation des données / Afficher des messages de succès ou d’erreur après chaque opération / Faire le style de toutes les pages|
 | Léo            |                  |               |
-| Killian        |                 |              |
+| Killian        |   Carte du film , gestion des erreurs               | 1.4 Modifier la carte d’un film pour afficher l’affiche du film. / 1.6 Gestion des erreurs et validation des données.            |
 | Nohmane        | |   |
 ---
 
