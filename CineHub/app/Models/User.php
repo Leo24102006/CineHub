@@ -48,6 +48,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function commentaires() {
+        return $this->hasMany(Commentaire::class);
+    }
+
     public function sendPasswordResetNotification($token) {
         $this->notify(new CustomResetPasswordNotification($token));
     }
