@@ -30,7 +30,7 @@ Ait Manssour Nohmane
 
 | Membre         | Tâches réalisées | Issues liées |
 |----------------|------------------|--------------|
-| Enzo           |  Gestion du controller, correction des bugs, Gestion des messages d'erreur et de succès | Mettre en place le contrôleur pour gérer les requêtes / Développer les vues pour afficher les détails d’un film et les formulaires de saisie ou la modification d’un film / Gestion des erreurs et validation des données / Afficher des messages de succès ou d’erreur après chaque opération / Faire le style de toutes les pages|
+| Enzo           |  Gestion du controller, correction des bugs, Gestion des messages d'erreur et de succès | Mettre en place le contrôleur pour gérer les requêtes / Développer les vues pour afficher les détails d’un film et les formulaires de saisie ou la modification d’un film / Gestion des erreurs et validation des données / Afficher des messages de succès ou d’erreur après chaque opération / Faire le style de toutes les pages /|
 | Léo            |                  |               |
 | Killian        |   Carte du film , gestion des erreurs               | 1.4 Modifier la carte d’un film pour afficher l’affiche du film. / 1.6 Gestion des erreurs et validation des données.            |
 | Nohmane        | |   |
@@ -40,7 +40,7 @@ Ait Manssour Nohmane
 
 | Membre         | Tâches réalisées | Issues liées |
 |----------------|------------------|--------------|
-| Enzo           |  Gestion du controller, correction des bugs, Gestion des messages d'erreur et de succès | Mettre en place le contrôleur pour gérer les requêtes / Développer les vues pour afficher les détails d’un film et les formulaires de saisie ou la modification d’un film / Gestion des erreurs et validation des données / Afficher des messages de succès ou d’erreur après chaque opération / Faire le style de toutes les pages|
+| Enzo           |  Les vues pour la réinitialisation et la modification du mot de passe, Personnalisation de l’initialisation du mot de passe | Les vues pour la réinitialisation et la modification du mot de passe/Personnalisation de l’initialisation du mot de passe |
 | Léo            |                  |               |
 | Killian        |     Modification de la navbar pour login et guest / ajout champs nom et prenom / config des mails / création du profil            | 1.2.1 Modifiez le menu de navigation pour afficher les liens de connexion et d’inscription si l’utilisateur n’est pas connecté. / 1.2.2 Modifiez le menu de navigation pour afficher le lien de déconnexion si l’utilisateur est connecté / 1.3 (toutes les questions) ajout des champs nom et prenom/ 1.5 (toutes les questions) configuration pour les mails + test / 1.8 (toutes les questions) création de la page du profil             |
 | Nohmane        | |   |
