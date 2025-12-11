@@ -36,6 +36,16 @@ Ait Manssour Nohmane
 | Nohmane        | |   |
 ---
 
+#Jalon 3 :
+
+| Membre         | Tâches réalisées | Issues liées |
+|----------------|------------------|--------------|
+| Enzo           |  Gestion du controller, correction des bugs, Gestion des messages d'erreur et de succès | Mettre en place le contrôleur pour gérer les requêtes / Développer les vues pour afficher les détails d’un film et les formulaires de saisie ou la modification d’un film / Gestion des erreurs et validation des données / Afficher des messages de succès ou d’erreur après chaque opération / Faire le style de toutes les pages|
+| Léo            |                  |               |
+| Killian        |                 |              |
+| Nohmane        | |   |
+---
+
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
