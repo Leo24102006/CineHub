@@ -13,6 +13,8 @@ Ait Manssour Nohmane
 |-------|-------------|------|
 |   1    |     Base du projet , création du model de page , base de donnée, lister les films, gestion des cookies        |   [tag1](https://gitlab.univ-artois.fr/enzo_lebas/projet-cinehub/-/tags/version1)   |
 |   2    |     Modification de la table films, Création des routes du CRUD, Gestion d’affichage des messages, Affichage de l’affiche du film |[tag2](https://gitlab.univ-artois.fr/enzo_lebas/projet-cinehub/-/tags/Version-final-jalon2) |
+|   3    |     Configuration de Laravel Fortify, Mise à jour de la navbar, Modification de la méthode d’inscription, Les vues pour la réinitialisation et la modification du mot de passe, Envoi des emails, Personnalisation de l’initialisation du mot de passe, Envoi de l’email de réinitialisation du mot de passe, Gestion du profil utilisateur |[tag3](https://gitlab.univ-artois.fr/enzo_lebas/projet-cinehub/-/tags/version3.0) |
+
 ---
 
 # Qui a fait quoi :
