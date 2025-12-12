@@ -97,7 +97,8 @@ class FilmController extends Controller
 
     public function edit(Film $film)
     {
-        return view('films.edit', compact('film'));
+        $genres = Genre::all();
+        return view('films.edit', compact('film','genres'));
     }
 
     public function update(Request $request, Film $film)
