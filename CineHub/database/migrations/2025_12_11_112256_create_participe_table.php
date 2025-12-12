@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('participe', function (Blueprint $table) {
+        Schema::create('participes', function (Blueprint $table) {
             $table->foreignId('film_id')->constrained()->onDelete('cascade');
             $table->foreignId('acteur_id')->constrained()->onDelete('cascade');
             $table->string('role')->nullable();
@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('participe');
+        Schema::dropIfExists('participes');
     }
 };

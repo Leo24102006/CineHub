@@ -4,6 +4,8 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Film;
+use App\Models\Acteur;
 
 class ParticipeSeeder extends Seeder
 {
@@ -15,7 +17,6 @@ class ParticipeSeeder extends Seeder
         $films = Film::all();
         $acteurs = Acteur::all();
 
-        // Pour chaque film, on associe des acteurs aléatoires
         if($films->count() > 0 && $acteurs->count() > 0) {
             foreach ($films as $film) {
                 // On prend entre 2 et 5 acteurs au hasard
@@ -24,7 +25,7 @@ class ParticipeSeeder extends Seeder
                 foreach ($acteursAleatoires as $acteur) {
                     // On attache l'acteur au film avec les détails (rôle, note)
                     $film->acteurs()->attach($acteur->id, [
-                        'role' => fake()->jobTitle(), // Génère un rôle fictif
+                        'role' => fake()->jobTitle(), // Génère un rôle
                         'note' => rand(1, 5)          // Note entre 1 et 5
                     ]);
                 }

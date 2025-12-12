@@ -18,6 +18,7 @@ class GenreFactory extends Factory
     {
         return [
             'nom' => $this->faker->unique()->word(),
+            'description' => fake()->sentence(),
         ];
     }
 }
