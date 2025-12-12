@@ -30,7 +30,7 @@ class FilmController extends Controller
             $query->where('titre', 'like', '%' . $search . '%');
         }
 
-        $films = $query->with('medias')->get();
+        $films = $query->with(['medias', 'genres'])->get();
 
         $searchs = Film::distinct()->pluck('titre');
 
@@ -45,7 +45,7 @@ class FilmController extends Controller
 
     public function rechercheId($id)
     {
-        $film = Film::find($id);
+        $film = Film::with(['medias', 'genres', 'acteurs'])->find($id);
         if (!$film) {
             return redirect()->route('films.index')->with('error', 'Film non trouvé');
         }
@@ -55,7 +55,7 @@ class FilmController extends Controller
 
     public function rechercheTitre($titre)
     {
-        $film = Film::where('titre' , 'like', "%$titre%")->first();
+        $film = Film::where('titre' , 'like', "%$titre%")->with('medias')->first();
 
         if (!$film) {
             return redirect()->route('films.index')->with('error', 'Film non trouvé');
@@ -71,16 +71,15 @@ class FilmController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'titre' => 'required|string|max:255',
             'date_sortie' => 'required|date',
             'synopsis' => 'required|string',
             'duree' => 'required|integer',
             'note' => 'required|numeric|min:0|max:5',
-            'media' => 'nullable|string'
         ]);
 
-        Film::create($request->all());
+        Film::create($validated);
 
         return redirect()->route('films.index')->with('success', 'Film créé avec succès.');
     }
@@ -99,9 +98,7 @@ class FilmController extends Controller
     {
         $validated = $request->validate([
             'titre' => 'required|string|max:255',
-            'description' => 'nullable|string',
             'synopsis' => 'required|string',
-            'genre' => 'nullable|string|max:255',
             'date_sortie' => 'required|date',
             'duree' => 'required|integer',
             'note' => 'required|numeric|min:0|max:10',
