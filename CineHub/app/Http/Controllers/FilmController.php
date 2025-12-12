@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Film;
 use Illuminate\Support\Facades\Cookie;
-
+use App\Models\Genre;
 class FilmController extends Controller
 {
     public function index(Request $request)
@@ -66,7 +66,8 @@ class FilmController extends Controller
 
     public function create()
     {
-        return view('films.create');
+        $genres = Genre::all();
+        return view('films.create', compact('genres'));
     }
 
     public function store(Request $request)
@@ -77,10 +78,15 @@ class FilmController extends Controller
             'synopsis' => 'required|string',
             'duree' => 'required|integer',
             'note' => 'required|numeric|min:0|max:5',
+            'genres' => 'array|max:2',
+            'genres.*' => 'exists:genres,id',
         ]);
 
-        Film::create($validated);
+        $film = Film::create($validated);
 
+        if ($request->has('genres')) {
+            $film->genres()->attach($request->input('genres'));
+        }
         return redirect()->route('films.index')->with('success', 'Film créé avec succès.');
     }
 
@@ -102,8 +108,11 @@ class FilmController extends Controller
             'date_sortie' => 'required|date',
             'duree' => 'required|integer',
             'note' => 'required|numeric|min:0|max:10',
+            'genres' => 'array|max:2',
+            'genres.*' => 'exists:genres,id',
         ]);
         $film->update($validated);
+        $film->genres()->sync($request->input('genres', []));
         return redirect()->route('films.index')->with('success', 'Film mis à jour avec succès.');;
     }
 

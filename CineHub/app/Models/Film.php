@@ -9,7 +9,7 @@ class Film extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['titre', 'description', 'annee_sortie', 'realisateur']; // etc.
+    protected $fillable = ['titre', 'synopsis', 'date_sortie', 'duree', 'note'];
 
     // 1 Film a plusieurs Medias
     public function medias()

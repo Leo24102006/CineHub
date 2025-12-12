@@ -9,4 +9,12 @@ class Genre extends Model
 {
     /** @use HasFactory<\Database\Factories\GenreFactory> */
     use HasFactory;
+
+    protected $fillable = ['nom', 'description']; // ou 'name' selon votre choix final
+
+    public function films()
+    {
+        return $this->belongsToMany(Film::class, 'film_genre');
+    }
+
 }
