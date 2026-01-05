@@ -72,7 +72,7 @@
                        class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black">
             </div>
 
-            {{-- NOUVEAU CHAMP IMAGE (avec ton style) --}}
+            {{-- NOUVEAU CHAMP IMAGE --}}
             <div>
                 <label class="font-semibold text-black">Affiche du film :</label>
                 <input type="file" name="image"
