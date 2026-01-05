@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Request;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\ProfilController;
+use App\Http\Controllers\MediaController;
 
 
 // Page d’accueil
@@ -53,11 +54,13 @@ Route::post('/reset-password', [NewPasswordController::class, 'store'])
     ->middleware(['guest'])
     ->name('password.store');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth'])->prefix('media')->group(function () {
     Route::get('/profil', [ProfilController::class, 'show'])->name('profil.show');
     Route::get('/profil/edit', [ProfilController::class, 'edit'])->name('profil.edit');
     Route::put('/profil', [ProfilController::class, 'updateProfil'])->name('profil.update');
     Route::put('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.updatePassword');
     Route::delete('/profil', [ProfilController::class, 'destroy'])->name('profil.destroy');
+    Route::post('/upload', [MediaController::class, 'upload'])->name('medias.upload');
+    Route::delete('/{id}', [MediaController::class, 'delete'])->name('medias.delete');
 });
 

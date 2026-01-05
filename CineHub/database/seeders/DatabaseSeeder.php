@@ -26,7 +26,13 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('password'),
         ]);
 
-        $this->call(FilmSeeder::class);
+        $this->call([
+            GenreSeeder::class,
+            ActeurSeeder::class,
+            FilmSeeder::class,
+            ParticipeSeeder::class,
+            MediaSeeder::class,
+        ]);
 
     }
 }
